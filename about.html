@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+    .tech-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr; /* Two columns side-by-side */
+        gap: 20px;
+        margin-top: 20px;
+    }
+    .spec-box {
+        background-color: #0f172a; /* Dark navy background */
+        color: #e2e8f0;
+        padding: 25px;
+        border-radius: 12px;
+        border: 1px solid #334155;
+    }
+    .spec-box h3 {
+        color: #60a5fa; /* Light blue heading */
+        margin-top: 0;
+        font-size: 1.2rem;
+    }
+</style>
+
+<div class="heading-title" style="color: #0f172a; font-size: 2.2rem; font-weight: 700; margin-bottom: 10px;">
+        ⚙️ Technical Specifications
+    </div>
+    <p style="color: #475569; font-size: 1.05rem; line-height: 1.6; margin-bottom: 30px; max-width: 850px;">
+        This system architecture log demonstrates exactly how your message is processed in real time: from the initial text submission, through text cleaning and mathematical matrix translation, to the final AI prediction output.
+    </p>
+
+<div class="tech-grid">
+    <div class="spec-box">
+        <h3> 🚨 Spam Trigger Keywords</h3>
+        <p> Financial , Monetary Keywords , Urgency , Scarcity , Pressure , Prizes , Winning , Gifts , Phishing , Security , Account Actions , Sales , Marketing</p>
+    </div>
+    <div class="spec-box">
+        <h3> 🛡️ Safe Trigger Keywords </h3>
+        <p> Professional Greetings , Direct Addressing , Collaborative Actions , Workplace Tasks, Business Contexts , Project Milestones, Professional Timeframes , Logistics </p>
+    </div>
+    <div class="spec-box">
+        <h3> 🛠️ Component Summary</h3>
+        <p> Frameworks , NLP & Prediction , Data Handlers , Graphics Engine , Frontend/UI Engine </p>
+    </div>
+    <div class="spec-box">
+        <h3> 🖥️ Architectural Log Specifications </h3>
+        <p> Request Ingestion , Sanitization Pipeline , Sparse Matrix , Inference Execution & Storage Log  </p>
+    </div>
+</div>
+{% endblock %}

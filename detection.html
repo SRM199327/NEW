@@ -1,0 +1,128 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+    /* Scoped UI Styles */
+    .threat-container {
+        font-family: 'Segoe UI', system-ui, sans-serif;
+    }
+    .heading-title {
+        font-size: 2.4rem; 
+        font-weight: 800; 
+        color: #0f172a; 
+        margin-top: 30px; 
+        margin-bottom: 20px; 
+        display: flex; 
+        align-items: center; 
+        gap: 12px;
+    }
+    .analysis-textarea {
+        width: 100%; 
+        padding: 15px; 
+        border-radius: 8px; 
+        border: 1px solid #cbd5e1; 
+        font-size: 1rem; 
+        font-family: inherit; 
+        box-sizing: border-box; 
+        resize: vertical;
+    }
+    .btn-container {
+        display: flex; 
+        justify-content: center; 
+        width: 100%; 
+        margin-top: 20px;
+    }
+    .btn-submit {
+        padding: 12px 28px; 
+        font-size: 1.05rem; 
+        font-weight: 600; 
+        color: white; 
+        background-color: #2563eb; 
+        border: none; 
+        border-radius: 8px; 
+        cursor: pointer; 
+        display: flex; 
+        align-items: center; 
+        gap: 8px; 
+        transition: background 0.15s ease; 
+        box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
+    }
+    
+    /* Result Box Base */
+    .result-box {
+        padding: 20px; 
+        border-radius: 12px; 
+        margin-top: 25px;
+    }
+    .result-title {
+        text-align: center; 
+        font-size: 1.4rem; 
+        font-weight: 800; 
+        letter-spacing: 0.05em;
+    }
+    .result-meta {
+        margin: 8px 0 15px 0; 
+        text-align: center; 
+        font-weight: 700; 
+        font-size: 1.15rem;
+    }
+    .result-text {
+        margin: 0 auto; 
+        text-align: center; 
+        line-height: 1.6; 
+        font-size: 1rem; 
+        max-width: 800px;
+    }
+
+    /* Conditional Themes */
+    .theme-spam {
+        background-color: #fef2f2; /* Light red/pink instead of green for spam alert */
+        border: 1px solid #f87171; 
+        color: #991b1b;
+    }
+    .theme-spam .result-meta { color: #dc2626; }
+
+    .theme-ham {
+        background-color: #f0fdf4; 
+        border: 1px solid #4ade80; 
+        color: #166534;
+    }
+    .theme-ham .result-meta { color: #16a34a; }
+</style>
+
+<div class="threat-container">
+    <h1 class="heading-title"> Threat Analysis</h1>
+
+    <form method="POST">
+        <textarea name="message" rows="5" placeholder="Paste email content here..." required class="analysis-textarea"></textarea>
+        
+        <div class="btn-container">
+            <button type="submit" class="btn-submit" onmouseover="this.style.backgroundColor='#1d4ed8'" onmouseout="this.style.backgroundColor='#2563eb'">
+                🚀 Execute Diagnostic
+            </button>
+        </div>
+    </form>
+
+    {% if result %}
+        {% if result == 'SPAM' %}
+            <div class="result-box theme-spam">
+                <div class="result-title">⚠️ THREAT DETECTED</div>
+                <p class="result-meta">[{{ result }}] | Confidence: {{ confidence }}</p>
+                <p class="result-text">
+                    ⚠️ Warning, this message appears to be spam. Do not click unknown links or share personal information such as passwords, OTP codes, or bank details. Spam messages are often used for phishing, scams, or spreading malicious software.
+                </p>
+            </div>
+            
+        {% elif result == 'HAM' %}
+            <div class="result-box theme-ham">
+                <div class="result-title">✅ CLEARED SECURE</div>
+                <p class="result-meta">[{{ result }}] | Confidence: {{ confidence }}</p>
+                <p class="result-text">
+                    This message has been verified as safe (Ham), aligning with clean, professional communication patterns and showing no security risks, phishing indicators, or malicious links.
+                </p>
+            </div>
+        {% endif %}
+    {% endif %}
+</div>
+
+{% endblock %}

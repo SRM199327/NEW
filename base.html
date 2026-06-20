@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Threat Detection System</title>
+    <style>
+        body { background-color: #f4f6f9; font-family: 'Segoe UI', system-ui, sans-serif; margin: 0; }
+        header { background: #0056b3; color: white; padding: 20px; text-align: center; }
+        
+        /* UPGRADED NAVIGATION BAR HEIGHT AND FLEX BOXING */
+        nav { 
+            background: white; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-bottom: 2px solid #e2e8f0; 
+            padding: 0; 
+        }
+        
+        /* UPDATED: INCREASED FONT SIZE FOR NAV LINKS */
+        nav a { 
+            display: inline-block;
+            padding: 20px 24px; 
+            text-decoration: none; 
+            color: #0056b3; 
+            font-weight: bold; 
+            
+            /* CHANGED FROM 1.05rem TO 1.3rem FOR LARGER WORDS */
+            font-size: 1.3rem; 
+            
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+        
+        /* HOVER EFFECT FOR BETTER USER INTERACTIVE EXPERIENCES */
+        nav a:hover {
+            background-color: #f1f5f9;
+            color: #003d82;
+        }
+        
+        .container { max-width: 800px; margin: 30px auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .heading-title { color: #0056b3; border-bottom: 2px solid #007bff; display: inline-block; margin-bottom: 20px; }
+        input, textarea { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        button { width: 100%; padding: 10px; background: #007bff; color: white; border: none; cursor: pointer; border-radius: 4px; }
+        .badge { padding: 5px 10px; border-radius: 12px; font-size: 12px; font-weight: bold; }
+        .badge-spam { background: #fee2e2; color: #b91c1c; }
+        .badge-ham { background: #d1fae5; color: #065f46; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1> AI-POWERED EMAIL & SMS THREAT DETECTION </h1>
+        <p> NLP-Based phishing & spam classification intelligence </p>
+    </header>
+    
+    <nav>
+        <a href="/">Dashboard</a>
+        <a href="/about">Architecture Logs</a> 
+        {% if session.get('user') %}
+            <a href="/detection">Scanner</a>
+            <a href="/history">History</a>
+            <a href="/logout">Logout</a>
+        {% else %}
+            <a href="/login">Login</a>
+            <a href="/register">Register</a>
+        {% endif %}
+    </nav>
+    
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

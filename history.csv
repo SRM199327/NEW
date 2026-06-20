@@ -1,0 +1,121 @@
+user,timestamp,payload,result,accuracy
+neymar,2026-06-20 11:24,lottery,SPAM,99.67%
+neymar,2026-06-20 11:24,good morning,HAM,99.94%
+MESSI,2026-06-20 11:27,"you want cash , click this link",SPAM,99.97%
+MESSI,2026-06-20 11:27,hey man how are you,HAM,99.45%
+MESSI,2026-06-20 11:42,fraud,SPAM,76.15%
+MESSI,2026-06-20 11:43,raddlish,SPAM,76.15%
+MESSI,2026-06-20 11:43,rabbit,SPAM,76.15%
+MESSI,2026-06-20 11:43,hello,HAM,99.52%
+MESSI,2026-06-20 11:56,happy,SPAM,76.15%
+MESSI,2026-06-20 12:16,"Hey, are we still meeting up for lunch at 1:00 PM today? Let me know.
+
+Please review the project attachment and send me your feedback by Friday evening.
+
+Hi Team, the weekly sync meeting has been rescheduled to tomorrow morning.
+
+Thanks for the quick response! I will get back to you as soon as possible.
+
+Can you check if I left my car keys on your desk yesterday?",HAM,100.00%
+MESSI,2026-06-20 12:17,"CONGRATULATIONS! Your mobile number has won a cash prize of $500,000! Call now to claim.",SPAM,100.00%
+MESSI,2026-06-20 12:17,URGENT: Your account access has been restricted. Click here immediately to verify your identity.,SPAM,100.00%
+MESSI,2026-06-20 12:17,....,SPAM,76.15%
+MESSI,2026-06-20 12:17,hello,HAM,99.52%
+MESSI,2026-06-20 12:17,"Get rich quick from home! Make thousands of dollars per day with this one simple trick!
+",HAM,99.03%
+MESSI,2026-06-20 12:18,Get rich quick from home! Make thousands of dollars per day with this one simple trick!,HAM,99.03%
+MESSI,2026-06-20 12:18,"Dear Customer, you have an unclaimed package waiting. Click the link to update your address.",HAM,69.00%
+MESSI,2026-06-20 12:18,EXCLUSIVE OFFER: Save up to 80% on top brand medications today only! Buy now,SPAM,99.97%
+MESSI,2026-06-20 12:52,=1+#REF,SPAM,76.15%
+MESSI,2026-06-20 12:52,"Left my keys
+
+Can you bring
+
+Forgot to mention",SPAM,76.15%
+MESSI,2026-06-20 12:52,"Left my keys
+
+Can you bring
+
+Forgot to mention",SPAM,76.15%
+MESSI,2026-06-20 12:52,hi,HAM,99.53%
+MESSI,2026-06-20 12:52,hi,HAM,99.53%
+MESSI,2026-06-20 12:52,hi,HAM,99.53%
+MESSI,2026-06-20 12:52,"Left my keys
+
+Can you bring
+
+Forgot to mention",SPAM,76.15%
+MESSI,2026-06-20 12:57,Forgot to mention,HAM,97.18%
+MESSI,2026-06-20 12:57,"Prescription ready
+
+Car service
+
+Gym membership
+
+Subscription renewal
+
+Dinner recipe
+
+Left my keys
+
+Can you bring
+
+Forgot to mention
+
+Home repair
+
+Weather looks good
+
+Neighborhood meeting
+
+Library card",HAM,100.00%
+MESSI,2026-06-20 12:58,"Miracle cure
+
+Lose weight fast
+
+Anti-aging breakthrough
+
+Revolutionary system
+
+Guaranteed results
+
+Risk-free
+
+Satisfaction guaranteed
+
+Amazing deal
+
+Incredible offer
+
+Once in a lifetime
+
+Unbelievable price
+
+Be your own boss
+
+Work from home
+
+Earn from your sleep
+
+What are you waiting for
+
+Will not believe your eyes
+
+Drastically reduced
+
+Serious bargain
+
+Best price online
+
+Bulk email",SPAM,89.51%
+MESSI,2026-06-20 12:58,"rabbit
+",SPAM,80.13%
+MESSI,2026-06-20 12:58,animals,SPAM,80.13%
+SASI,2026-06-20 19:37,va da machi,SPAM,80.13%
+SASI,2026-06-20 19:37,hi da ,HAM,99.56%
+SASI,2026-06-20 19:37,money,SPAM,80.13%
+SASI,2026-06-20 19:37,cash,SPAM,99.72%
+SASI,2026-06-20 19:38,"Congratulations! Now you have FREE access to movies, TV shows and Live channels with your Airtel recharge. Download Airtel Xstream Play and start watching. https://open.airtelxstream.in/FREE_MOVIESS",SPAM,99.41%
+SASI,2026-06-20 19:39,You have a new message from JioMart. For details visit https://jm101.com/Jiomart/?JM=20&code=90D250BBCA&tag=sms,HAM,99.84%
+SASI,2026-06-20 19:39,You have a new message from JioMart. For details visit https://jm101.com/Jiomart/?JM=20&code=90D250BBCA&tag=sms,HAM,99.84%
+SASI,2026-06-20 19:40,"Congratulations! Now you have FREE access to movies, TV shows and Live channels with your Airtel recharge. Download Airtel Xstream Play and start watching. https://open.airtelxstream.in/FREE_MOVIESS",SPAM,99.41%

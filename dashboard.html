@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div style="background-color: #f8fafc; border: 1px solid #cbd5e1; padding: 40px; border-radius: 12px; margin: 40px auto; max-width: 900px; font-family: 'Segoe UI', system-ui, sans-serif; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);">
+    
+    <h1 class="heading-title" style="margin: 0 0 20px 0; color: #0f172a; font-size: 2.4rem; font-weight: 800; display: flex; align-items: center; gap: 12px;">
+        🖥️ System Dashboard
+    </h1>
+
+    {% if session.get('user') %}
+        <div style="border-left: 5px solid #10b981; padding-left: 20px; margin-top: 15px;">
+            <p style="margin: 0 0 12px 0; font-size: 1.5rem; color: #0f172a;">
+                👋 Welcome back, <b>{{ session.get('user') }}</b>!
+            </p>
+            <p style="margin: 0 0 25px 0; color: #475569; font-size: 1.15rem; line-height: 1.6;">
+                🚀 Your secure access token is authenticated. The core machine learning scanner is fully operational and ready to process incoming transmission payloads.
+            </p>
+            
+            <a href="{{ url_for('detection') }}" style="display: inline-block; background-color: #0f172a; color: #ffffff; padding: 14px 26px; text-decoration: none; border-radius: 8px; font-size: 1.05rem; font-weight: bold; transition: background 0.2s; border: 1px solid transparent; box-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.15);" onmouseover="this.style.backgroundColor='#1e293b'" onmouseout="this.style.backgroundColor='#0f172a'">
+                🛡️ Launch Detection Engine
+            </a>
+        </div>
+    {% else %}
+        <div style="border-left: 5px solid #3b82f6; padding-left: 20px; margin-top: 15px;">
+            <p style="margin: 0 0 12px 0; font-size: 1.5rem; color: #0f172a;">
+                👋 Welcome, <b>Guest</b>.
+            </p>
+            <p style="margin: 0; color: #475569; font-size: 1.15rem; line-height: 1.6;">
+                🔑 Access Restricted.As our very first user, please follow these steps to get started: First, click the Register menu to create your profile. Second, click the Login menu to sign in , above to verify your credentials and unlock the threat detection engine interface.
+
+            </p>
+        </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}

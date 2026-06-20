@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="heading-title">Create Profile</h2>
+<form method="POST">
+    <input type="text" name="username" placeholder="Username" required>
+    <input type="email" name="email" placeholder="Email" required>
+    <input type="password" name="password" placeholder="Password" required>
+    <button type="submit">Register</button>
+</form>
+
+<!-- Entire Box is now a Clickable Link -->
+<a href="{{ url_for('login') }}" style="text-decoration: none; display: block; margin-top: 25px;">
+    <div style="border: 2px solid #e5e8eb; background-color: #007bff; padding: 15px; border-radius: 6px; text-align: center; cursor: pointer; transition: background 0.2s;">
+        <p style="margin: 0; font-size: 14px; color: #e5e7ec;">
+            Already a member? <span style="color: #eef1ef; font-weight: bold;">Login here</span>
+        </p>
+    </div>
+</a>
+{% endblock %}

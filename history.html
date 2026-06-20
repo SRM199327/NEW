@@ -1,0 +1,179 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div style="max-width: 1200px; margin: 40px auto; padding: 0 20px; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;">
+    
+    <div class="heading-title" style="color: #0f172a; font-size: 2rem; font-weight: 700; margin-bottom: 25px;">
+        📈 Operation History
+    </div>
+
+    <div style="display: flex; gap: 12px; margin-bottom: 25px;">
+        <button onclick="downloadPDF()" style="padding: 10px 18px; background-color: #ef4444; color: white; border: none; border-radius: 8px; font-weight: 600; font-size: 0.95rem; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: background 0.15s ease;" onmouseover="this.style.backgroundColor='#dc2626'" onmouseout="this.style.backgroundColor='#ef4444'">
+            📄 Export as PDF
+        </button>
+        <button onclick="downloadDOCX()" style="padding: 10px 18px; background-color: #2563eb; color: white; border: none; border-radius: 8px; font-weight: 600; font-size: 0.95rem; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: background 0.15s ease;" onmouseover="this.style.backgroundColor='#1d4ed8'" onmouseout="this.style.backgroundColor='#2563eb'">
+            📝 Export as Document
+        </button>
+    </div>
+
+    <div style="text-align: center; margin-bottom: 35px; background: #ffffff; padding: 20px; border-radius: 12px; border: 1px solid #e2e8f0; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05);">
+        <img src="{{ url_for('static', filename='history_chart.png') }}" alt="Detection History Chart" style="max-width: 100%; height: auto; border-radius: 6px;">
+    </div>
+
+    <div style="overflow-x: auto; background: #ffffff; border-radius: 12px; border: 1px solid #cbd5e1; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);">
+        <table id="historyTable" style="width: 100%; border-collapse: collapse; text-align: left;">
+            <thead>
+                <tr style="background-color: #0f172a; color: #f8fafc;">
+                    <th style="padding: 14px 16px; font-size: 0.95rem; font-weight: 600; width: 140px; border-right: 1px solid #334155;">📅 Date & Time</th>
+                    <th style="padding: 14px 16px; font-size: 0.95rem; font-weight: 600; border-right: 1px solid #334155;">📝 Transmission Payload</th>
+                    <th style="padding: 14px 16px; font-size: 0.95rem; font-weight: 600; width: 120px; border-right: 1px solid #334155;">🎯 Engine Result</th>
+                    <th style="padding: 14px 16px; font-size: 0.95rem; font-weight: 600; width: 110px;">📉 Accuracy</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if history_records %}
+                    {% for row in history_records %}
+                    <tr style="border-bottom: 1px solid #e2e8f0; transition: background 0.15s ease;" onmouseover="this.style.backgroundColor='#f8fafc'" onmouseout="this.style.backgroundColor='transparent'">
+                        
+                        <td style="padding: 14px 16px; line-height: 1.4; vertical-align: middle; border-right: 1px solid #e2e8f0;">
+                            {% if ' ' in row[0] %}
+                                <div style="font-size: 0.95rem; font-weight: 600; color: #0f172a; white-space: nowrap;">
+                                    {{ row[0].split(' ')[0] }}
+                                </div>
+                                <div style="font-size: 0.85rem; font-weight: 500; color: #64748b; margin-top: 2px; display: flex; align-items: center; gap: 4px; white-space: nowrap;">
+                                    🕒 {{ row[0].split(' ')[1] }}
+                                </div>
+                            {% else %}
+                                <div style="font-size: 0.95rem; font-weight: 600; color: #0f172a; white-space: nowrap;">
+                                    {{ row[0] }}
+                                </div>
+                            {% endif %}
+                        </td>
+                        
+                        <td style="padding: 14px 16px; color: #334155; font-size: 0.95rem; word-break: break-word; vertical-align: middle; border-right: 1px solid #e2e8f0;">
+                            {{ row[1] }}
+                        </td>
+                        
+                        <td style="padding: 14px 16px; vertical-align: middle; border-right: 1px solid #e2e8f0;">
+                            {% if row[2]|upper == 'SPAM' %}
+                                <span style="display: inline-block; background-color: #fee2e2; color: #991b1b; padding: 4px 10px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; border: 1px solid #fca5a5; letter-spacing: 0.05em;">🚨 SPAM</span>
+                            {% else %}
+                                <span style="display: inline-block; background-color: #dcfce7; color: #166534; padding: 4px 10px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; border: 1px solid #86efac; letter-spacing: 0.05em;">🛡️ HAM</span>
+                            {% endif %}
+                        </td>
+                        
+                        <td style="padding: 14px 16px; font-weight: 600; color: #475569; font-size: 0.95rem; vertical-align: middle;">
+                            {{ row[3] }}
+                        </td>
+                        
+                    </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="4" style="padding: 40px; text-align: center; color: #94a3b8; font-size: 1rem;">
+                            📭 No classification history entries found on this account instance.
+                        </td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<script>
+function downloadPDF() {
+    const element = document.getElementById('historyTable');
+    if (!element || {{ 'true' if not history_records else 'false' }}) {
+        alert("There are no history records available to export.");
+        return;
+    }
+    
+    // --- WORKAROUND FOR THE HALF-PAGE CROP ---
+    // Make a clone of the table so modifications don't visibly disrupt user screen UI
+    const clonedTable = element.cloneNode(true);
+    clonedTable.style.width = '100%';
+    clonedTable.style.maxWidth = '100%';
+    clonedTable.style.tableLayout = 'auto';
+
+    // Optimize margins and grid padding specifically for printed documents
+    clonedTable.querySelectorAll('th').forEach(th => {
+        th.style.fontSize = '12px';
+        th.style.padding = '10px';
+    });
+    clonedTable.querySelectorAll('td').forEach(td => {
+        td.style.fontSize = '11px';
+        td.style.padding = '8px';
+    });
+
+    // Build a landscape off-screen printable worksheet workspace container
+    const pdfWrapper = document.createElement('div');
+    pdfWrapper.style.padding = '20px';
+    pdfWrapper.style.width = '1060px'; // Sets target workspace scale width
+    pdfWrapper.style.backgroundColor = '#ffffff';
+    
+    const title = document.createElement('h2');
+    title.innerText = "System Classification Operation History Log";
+    title.style.fontFamily = "Arial, sans-serif";
+    title.style.color = "#0f172a";
+    title.style.marginBottom = "20px";
+    
+    pdfWrapper.appendChild(title);
+    pdfWrapper.appendChild(clonedTable);
+    
+    const options = {
+        margin:       [10, 10, 10, 10],
+        filename:     'Classification_Logs.pdf',
+        image:        { type: 'jpeg', quality: 0.98 },
+        html2canvas:  { 
+            scale: 2, 
+            useCORS: true,
+            width: 1060  // Prevents canvas compression clipping vulnerabilities
+        },
+        jsPDF:        { unit: 'mm', format: 'a4', orientation: 'landscape' }
+    };
+    
+    html2pdf().set(options).from(pdfWrapper).save();
+}
+
+function downloadDOCX() {
+    const table = document.getElementById('historyTable');
+    if (!table || {{ 'true' if not history_records else 'false' }}) {
+        alert("There are no history records available to export.");
+        return;
+    }
+    
+    let htmlContent = `
+    <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+    <head>
+        <title>Export Logs</title>
+        <style>
+            table { border-collapse: collapse; width: 100%; }
+            th, td { border: 1px solid #cbd5e1; padding: 10px; font-family: Arial, sans-serif; font-size: 11pt; }
+            th { background-color: #0f172a; color: white; font-weight: bold; }
+        </style>
+    </head>
+    <body>
+        <h2 style="font-family: Arial, sans-serif;">System Classification Operation History Log</h2>
+        ${table.outerHTML}
+    </body>
+    </html>`;
+
+    const blob = new Blob(['\ufeff' + htmlContent], {
+        type: 'application/msword'
+    });
+    
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'Classification_Logs.doc';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+}
+</script>
+
+{% endblock %}
